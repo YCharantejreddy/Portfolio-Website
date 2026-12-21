@@ -432,80 +432,31 @@
           <!-- Project 1 -->
           <div class="project-card featured" data-animate="fade-up" data-delay="0">
             <div class="project-card-inner">
-              <div class="project-card-header">
-                <div class="project-icon"><i class="fas fa-robot"></i></div>
-                <div class="project-links">
-                  <a href="https://github.com/YCharantejreddy" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
-                </div>
-              </div>
-              <h3 class="project-title">Multi-Agent AI Platform</h3>
-              <p class="project-description">
-                Config-driven multi-agent platform using LangGraph & Amazon Bedrock processing 20+ concurrent 
-                agent workers on ECS Fargate. Features dual-deployment FastAPI architecture with zero-infrastructure 
-                idle cost.
-              </p>
-              <div class="project-impact">
-                <span class="impact-badge"><i class="fas fa-arrow-down"></i> Est. 73% Cost Reduction</span>
-                <span class="impact-badge"><i class="fas fa-arrow-up"></i> Est. 84% Efficiency Gain</span>
-              </div>
-              <div class="project-tech">
-                <span>LangGraph</span>
-                <span>Amazon Bedrock</span>
-                <span>ECS Fargate</span>
-                <span>FastAPI</span>
-                <span>FAISS</span>
-              </div>
+              <div class="project-card-header"><div class="project-icon"><i class="fas fa-layer-group"></i></div></div>
+              <h3 class="project-title">Shared AI Agent Platform</h3>
+              <p class="project-description">Each workflow needed authentication, an API and a way to track state. I built shared React and FastAPI services so new agents could reuse these components. I deployed the services on AWS Fargate and connected them to Amazon Bedrock AgentCore.</p>
+              <div class="project-impact"><span class="impact-badge">20+ concurrent workers</span><span class="impact-badge">Est. 73% lower operating costs</span></div>
+              <div class="project-tech"><span>LangGraph</span><span>AgentCore</span><span>FastAPI</span><span>ECS</span><span>GitHub Actions</span></div>
             </div>
           </div>
           <!-- Project 2 -->
           <div class="project-card" data-animate="fade-up" data-delay="100">
             <div class="project-card-inner">
-              <div class="project-card-header">
-                <div class="project-icon"><i class="fas fa-cloud"></i></div>
-                <div class="project-links">
-                  <a href="https://github.com/YCharantejreddy" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
-                </div>
-              </div>
-              <h3 class="project-title">CogniAzure — Multi-Modal Azure AI Platform</h3>
-              <p class="project-description">
-                Engineered unified integration of 4 Azure AI APIs (Vision, Speech, Translator, Language) with 
-                sub-second latency. Containerized via Docker, deployed through Azure Container Registry — 
-                reduced deployment cycle times by 40%.
-              </p>
-              <div class="project-impact">
-                <span class="impact-badge"><i class="fas fa-clock"></i> Sub-second Latency</span>
-                <span class="impact-badge"><i class="fas fa-arrow-down"></i> 40% Faster Deploy</span>
-              </div>
-              <div class="project-tech">
-                <span>Azure AI</span>
-                <span>Docker</span>
-                <span>Python</span>
-                <span>CI/CD</span>
-              </div>
+              <div class="project-card-header"><div class="project-icon"><i class="fas fa-server"></i></div></div>
+              <h3 class="project-title">ServiceNow &amp; Cloud Recovery</h3>
+              <p class="project-description">How do you keep a retry from rebooting a server twice? I built agents that check server health and planned changes, pause for approval and use request IDs and locks to guard against duplicate actions. After a reboot, the workflow verifies recovery and updates ServiceNow.</p>
+              <div class="project-impact"><span class="impact-badge">1,000–2,000 tickets/month for one agent</span><span class="impact-badge">Human approval before recovery</span></div>
+              <div class="project-tech"><span>Python</span><span>LangGraph</span><span>MCP</span><span>A2A</span><span>DynamoDB</span></div>
             </div>
           </div>
           <!-- Project 3 -->
           <div class="project-card" data-animate="fade-up" data-delay="200">
             <div class="project-card-inner">
-              <div class="project-card-header">
-                <div class="project-icon"><i class="fas fa-language"></i></div>
-                <div class="project-links">
-                  <a href="https://github.com/YCharantejreddy/Classification-of-Distributed-Deenial-of-Service-Attacks" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
-                </div>
-              </div>
-              <h3 class="project-title">Multilingual Text Summarization (NLP)</h3>
-              <p class="project-description">
-                Developed a multilingual NLP system using SpaCy and Flask, integrating transformer-based 
-                models to summarize text in English, Hindi, Kannada, and Malayalam. Published in IJCRT 
-                (Impact Factor 7.97).
-              </p>
-              <div class="project-tech">
-                <span>SpaCy</span>
-                <span>Flask</span>
-                <span>NLP</span>
-                <span>NLTK</span>
-                <span>Transformers</span>
-              </div>
+              <div class="project-card-header"><div class="project-icon"><i class="fas fa-search"></i></div></div>
+              <h3 class="project-title">Compliance Evidence Search</h3>
+              <p class="project-description">Reviewers needed to trace findings back to policy. I built a RAG pipeline that deduplicates rules from S3, indexes Titan embeddings in OpenSearch and limits retrieval to the relevant tenant. Each result includes a match score and a source reference for review.</p>
+              <div class="project-impact"><span class="impact-badge">Source-linked findings</span><span class="impact-badge">Tenant isolation</span></div>
+              <div class="project-tech"><span>Amazon Bedrock</span><span>OpenSearch</span><span>RAG</span><span>S3</span><span>DynamoDB</span></div>
             </div>
           </div>
           <!-- Project 4 -->
@@ -585,13 +536,19 @@
           <div class="section-line"></div>
         </div>
         <div class="certs-grid">
-          <a href="https://www.credly.com/users/charan-tej-reddy-yanamala/badges/credly" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fab fa-aws"></i></div><div class="cert-info"><h4>AWS Certified Machine Learning Engineer – Associate</h4><p>AWS · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
-          <a href="https://www.credly.com/users/charan-tej-reddy-yanamala/badges/credly" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fas fa-certificate"></i></div><div class="cert-info"><h4>Claude Certified Architect – Foundations</h4><p>Anthropic · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/go/b66BVH5U" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fab fa-aws"></i></div><div class="cert-info"><h4>AWS Partner: Forward Deployed Engineer (FDE) – Validated</h4><p>AWS · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/badges/60357495-dd3f-48a4-bbd7-fc1cffa6ce04" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fab fa-aws"></i></div><div class="cert-info"><h4>AWS Certified Machine Learning Engineer – Associate</h4><p>AWS · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/badges/37c9a1a8-5647-401f-955a-f4ea23159c15" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fas fa-certificate"></i></div><div class="cert-info"><h4>Claude Certified Architect – Foundations</h4><p>Anthropic · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/badges/3a33d164-6f96-4e35-8330-b6c4ca13905b" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fab fa-aws"></i></div><div class="cert-info"><h4>AWS Databases for Agentic AI Demonstrated</h4><p>AWS · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/badges/a3464873-b82a-4ed5-8acb-52c273d0999a" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fab fa-aws"></i></div><div class="cert-info"><h4>AWS Partner: Agentic AI Technical Learning Plan Assessment - Training Badge</h4><p>AWS · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/badges/8eae4096-3016-4a64-a7ba-f84381b1e325" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fas fa-certificate"></i></div><div class="cert-info"><h4>Delivery Accreditation - AI Agents</h4><p>ServiceNow · 2025</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+          <a href="https://www.credly.com/badges/b23ba227-73b0-470a-8e99-7b04dcbf1496" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0"><div class="cert-icon"><i class="fab fa-aws"></i></div><div class="cert-info"><h4>AWS Data Lakehouse Demonstrated</h4><p>AWS · 2026</p></div><i class="fas fa-external-link-alt cert-link-icon"></i></a>
+
           <a href="https://learn.microsoft.com/api/credentials/share/en-us/YanamalaCharantejReddy-7175/1CEA423ED9777D02?sharingId=2CE6F2FA78B65BDB" target="_blank" rel="noopener noreferrer" class="cert-card" data-animate="fade-up" data-delay="0">
             <div class="cert-logo microsoft"><i class="fab fa-microsoft"></i></div>
             <div class="cert-info">
               <h4>Azure AI Engineer Associate (AI-102)</h4>
-              <p>Microsoft · 2024 · Expired Sep 2025</p>
+              <p>Microsoft · 2024 · Expired Sep 12, 2026</p>
             </div>
             <i class="fas fa-external-link-alt cert-link-icon"></i>
           </a>
