@@ -1,0 +1,44 @@
+name: Portfolio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check script.js
+      - name: Verify local destinations and fragments
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          links, ids = [], {}
+          class Page(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if 'id' in attrs:
+                      assert attrs['id'] not in ids[page], (page, attrs['id'])
+                      ids[page].add(attrs['id'])
+                  for key in ('href', 'src'):
+                      if key in attrs:
+                          links.append((page, attrs[key]))
+
+          for page in Path('.').glob('*.html'):
+              ids[page] = set()
+              Page().feed(page.read_text(encoding='utf8'))
+          assert Path('index.html') in ids
+          for page, link in links:
+              url = urlsplit(link)
+              if url.scheme or url.netloc:
+                  continue
+              target = Path(unquote(url.path).lstrip('/') or 'index.html') if url.path else page
+              assert target.is_file(), (page, link)
+              if url.fragment and target in ids:
+                  assert unquote(url.fragment) in ids[target], (page, link)
+              if target.suffix == '.pdf':
+                  assert target.read_bytes().startswith(b'%PDF-'), target
+          print(len(ids), 'pages checked')
+          PY
