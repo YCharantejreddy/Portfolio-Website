@@ -29,20 +29,20 @@
 <small>Engineering at TCS</small><h2>Selected projects</h2>
 <p>Choose a scenario to follow a request through each system. These simulations use fictional data and run entirely in your browser.</p>
 <article>
-<div><small>01 / Cloud operations</small><h3>EC2 recovery agent</h3>
+<div><small>01 / Cloud operations</small><h3>Agentic AI for Cloud Operations &amp; EC2 Recovery</h3>
 <p>I used Claude on Amazon Bedrock to identify the server in a ticket. Python checks its health and verifies recovery after a reboot. LangGraph checkpoints let the workflow pause for approval and resume without repeating checks.</p>
 <p>I built an A2A service that checks backup age and creates EBS snapshots when needed. Request IDs and distributed locks prevent duplicate operations on retries.</p>
 <strong>Our team estimated 84% less manual effort and 73% lower costs compared with manual handling. Tickets also took less time to resolve.</strong></div>
 <div class="demo"><label for="ec2">Simulate a recovery</label><select id="ec2"><option>Unhealthy server · approval pending</option><option>Approved · stale backup</option><option>Healthy server</option><option>Duplicate snapshot request</option></select><ol aria-live="polite"></ol></div>
 </article>
 <article>
-<div><small>02 / Agent infrastructure</small><h3>Shared AI agent platform</h3>
+<div><small>02 / Agent infrastructure</small><h3>Enterprise Multi-Agent AI Platform</h3>
 <p>I connected six workflows to Amazon Bedrock AgentCore through FastAPI and built a shared React workspace for backup recovery, quota changes and patch audits.</p><p>Teams can configure a knowledge base in YAML. I exposed Active Directory lookups as MCP tools on AWS Lambda and used model routing and prompt caching to control inference costs.</p>
 <strong>The platform runs 20+ workers concurrently on Amazon ECS with AWS Fargate.</strong></div>
 <div class="demo"><label for="platform">Trace a request</label><select id="platform"><option>Background patch audit</option><option>Real-time directory lookup</option></select><ol aria-live="polite"></ol></div>
 </article>
 <article>
-<div><small>03 / Retrieval-augmented generation</small><h3>Database policy audits</h3>
+<div><small>03 / Retrieval-augmented generation</small><h3>Enterprise RAG for Database Compliance Audits</h3>
 <p>I used Amazon Titan embeddings and OpenSearch Serverless to match database events to policy rules. Content hashes in DynamoDB filter out duplicate passages, and each search stays within one tenant’s data.</p>
 <strong>Reviewers can check the source rule behind each finding. The agent opens ServiceNow tickets for flagged actions and includes reviewers’ justifications in daily reports.</strong></div>
 <div class="demo"><label for="audit">Check a sample policy</label><select id="audit"><option>Export without approval</option><option>Export with approval</option></select><ol aria-live="polite"></ol></div>
