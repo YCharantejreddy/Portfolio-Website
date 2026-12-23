@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-Agent Release Review | Charan Yanamala</title>
+<style>body{margin:auto;max-width:760px;padding:5vw;background:#f4f8f8;color:#112338;font:17px/1.6 system-ui}a{color:#00675d;font-weight:600}h1{line-height:1.1;letter-spacing:-.045em;font-size:clamp(32px,6vw,56px)}details{margin:14px 0;background:white;border:1px solid #cbdedd;border-radius:12px}summary{cursor:pointer;font-weight:650;padding:17px}pre{background:#112338;color:#a6f5df;margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace;border-radius:0 0 12px 12px}</style>
+<nav><a href="/#independent">← Portfolio</a> · <a href="https://github.com/YCharantejreddy/multi-agent-release-review">Code and tests ↗</a></nav><main><h1>Multi-Agent Release Review</h1><p>Two asynchronous workers check a synthetic change record and an error rate in parallel. A deterministic coordinator returns a release recommendation and the evidence for each decision.</p><p>Expand a scenario to inspect recorded output from the Python demo. All data is fictional.</p><details ><summary>Routine release</summary><pre>{
+  &quot;decision&quot;: &quot;ready&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Error rate 0.2% (limit below 1%)&quot;,
+      &quot;attempts&quot;: 1
+    },
+    {
+      &quot;source&quot;: &quot;change record&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Recorded&quot;,
+      &quot;attempts&quot;: 1
+    }
+  ]
+}</pre></details><details ><summary>High error rate</summary><pre>{
+  &quot;decision&quot;: &quot;hold&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;status&quot;: &quot;block&quot;,
+      &quot;evidence&quot;: &quot;Error rate 4.5% (limit below 1%)&quot;,
+      &quot;attempts&quot;: 1
+    },
+    {
+      &quot;source&quot;: &quot;change record&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Recorded&quot;,
+      &quot;attempts&quot;: 1
+    }
+  ]
+}</pre></details><details ><summary>Missing approval</summary><pre>{
+  &quot;decision&quot;: &quot;hold&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Error rate 0.1% (limit below 1%)&quot;,
+      &quot;attempts&quot;: 1
+    },
+    {
+      &quot;source&quot;: &quot;change record&quot;,
+      &quot;status&quot;: &quot;block&quot;,
+      &quot;evidence&quot;: &quot;Missing&quot;,
+      &quot;attempts&quot;: 1
+    }
+  ]
+}</pre></details><details open><summary>Transient timeout</summary><pre>{
+  &quot;decision&quot;: &quot;ready&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Error rate 0.5% (limit below 1%)&quot;,
+      &quot;attempts&quot;: 2
+    },
+    {
+      &quot;source&quot;: &quot;change record&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Recorded&quot;,
+      &quot;attempts&quot;: 1
+    }
+  ]
+}</pre></details><details ><summary>Unavailable metrics</summary><pre>{
+  &quot;decision&quot;: &quot;escalate&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;source&quot;: &quot;metrics&quot;,
+      &quot;status&quot;: &quot;unknown&quot;,
+      &quot;evidence&quot;: &quot;No response&quot;,
+      &quot;attempts&quot;: 2
+    },
+    {
+      &quot;source&quot;: &quot;change record&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;Recorded&quot;,
+      &quot;attempts&quot;: 1
+    }
+  ]
+}</pre></details></main></html>

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Policy RAG & Evaluation | Charan Yanamala</title>
+<style>body{margin:auto;max-width:760px;padding:5vw;background:#f4f8f8;color:#112338;font:17px/1.6 system-ui}a{color:#00675d;font-weight:600}h1{line-height:1.1;letter-spacing:-.045em;font-size:clamp(32px,6vw,56px)}details{margin:14px 0;background:white;border:1px solid #cbdedd;border-radius:12px}summary{cursor:pointer;font-weight:650;padding:17px}pre{background:#112338;color:#a6f5df;margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace;border-radius:0 0 12px 12px}</style>
+<nav><a href="/#independent">← Portfolio</a> · <a href="https://github.com/YCharantejreddy/policy-rag-evaluation">Code and tests ↗</a></nav><main><h1>Policy RAG & Evaluation</h1><p>Ask a policy question and see the evidence behind the answer. The default path ranks clauses with BM25 and quotes the best match. An optional local Ollama adapter generates a response from the selected clause.</p><p>Expand a scenario to inspect recorded output from the Python demo. All data is fictional.</p><details ><summary>Export approval</summary><pre>{
+  &quot;status&quot;: &quot;excerpt&quot;,
+  &quot;answer&quot;: &quot;Database exports require approval from the data owner.&quot;,
+  &quot;citation&quot;: &quot;N-12&quot;,
+  &quot;sources&quot;: [
+    {
+      &quot;id&quot;: &quot;N-12&quot;,
+      &quot;text&quot;: &quot;Database exports require approval from the data owner.&quot;,
+      &quot;score&quot;: 1.8662
+    }
+  ]
+}</pre></details><details open><summary>Different tenant</summary><pre>{
+  &quot;status&quot;: &quot;excerpt&quot;,
+  &quot;answer&quot;: &quot;Database exports require approval from the regional director.&quot;,
+  &quot;citation&quot;: &quot;S-12&quot;,
+  &quot;sources&quot;: [
+    {
+      &quot;id&quot;: &quot;S-12&quot;,
+      &quot;text&quot;: &quot;Database exports require approval from the regional director.&quot;,
+      &quot;score&quot;: 1.3366
+    }
+  ]
+}</pre></details><details ><summary>Retention</summary><pre>{
+  &quot;status&quot;: &quot;excerpt&quot;,
+  &quot;answer&quot;: &quot;Retain encrypted snapshots for thirty days.&quot;,
+  &quot;citation&quot;: &quot;N-07&quot;,
+  &quot;sources&quot;: [
+    {
+      &quot;id&quot;: &quot;N-07&quot;,
+      &quot;text&quot;: &quot;Retain encrypted snapshots for thirty days.&quot;,
+      &quot;score&quot;: 2.0131
+    }
+  ]
+}</pre></details><details ><summary>Missing evidence</summary><pre>{
+  &quot;status&quot;: &quot;abstain&quot;,
+  &quot;sources&quot;: []
+}</pre></details></main></html>

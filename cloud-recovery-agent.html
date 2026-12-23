@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cloud Recovery Agent | Charan Yanamala</title>
+<style>body{margin:auto;max-width:760px;padding:5vw;background:#f4f8f8;color:#112338;font:17px/1.6 system-ui}a{color:#00675d;font-weight:600}h1{line-height:1.1;letter-spacing:-.045em;font-size:clamp(32px,6vw,56px)}details{margin:14px 0;background:white;border:1px solid #cbdedd;border-radius:12px}summary{cursor:pointer;font-weight:650;padding:17px}pre{background:#112338;color:#a6f5df;margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace;border-radius:0 0 12px 12px}</style>
+<nav><a href="/#independent">← Portfolio</a> · <a href="https://github.com/YCharantejreddy/cloud-recovery-agent">Code and tests ↗</a></nav><main><h1>Cloud Recovery Agent</h1><p>When should an incident workflow pause, retry or escalate? This SQLite simulation records approval checkpoints, backup decisions and recovery outcomes without touching a live server.</p><p>Expand a scenario to inspect recorded output from the Python demo. All data is fictional.</p><details ><summary>Healthy host</summary><pre>{
+  &quot;checkpoint&quot;: &quot;healthy&quot;,
+  &quot;state&quot;: &quot;healthy&quot;,
+  &quot;trace&quot;: [
+    &quot;Checked demo-01&quot;
+  ],
+  &quot;same_on_retry&quot;: true,
+  &quot;operations&quot;: 0
+}</pre></details><details ><summary>Approval pending</summary><pre>{
+  &quot;checkpoint&quot;: &quot;pending&quot;,
+  &quot;state&quot;: &quot;pending&quot;,
+  &quot;trace&quot;: [
+    &quot;Checked demo-02&quot;,
+    &quot;Awaiting operator approval&quot;
+  ],
+  &quot;same_on_retry&quot;: true,
+  &quot;operations&quot;: 0
+}</pre></details><details open><summary>Approved recovery</summary><pre>{
+  &quot;checkpoint&quot;: &quot;pending&quot;,
+  &quot;state&quot;: &quot;recovered&quot;,
+  &quot;trace&quot;: [
+    &quot;Checked demo-03&quot;,
+    &quot;Awaiting operator approval&quot;,
+    &quot;Operator approved&quot;,
+    &quot;snapshot&quot;,
+    &quot;reboot&quot;,
+    &quot;verify&quot;
+  ],
+  &quot;same_on_retry&quot;: true,
+  &quot;operations&quot;: 3
+}</pre></details><details ><summary>Recovery failed</summary><pre>{
+  &quot;checkpoint&quot;: &quot;pending&quot;,
+  &quot;state&quot;: &quot;escalated&quot;,
+  &quot;trace&quot;: [
+    &quot;Checked demo-04&quot;,
+    &quot;Awaiting operator approval&quot;,
+    &quot;Operator approved&quot;,
+    &quot;reboot&quot;,
+    &quot;verify&quot;
+  ],
+  &quot;same_on_retry&quot;: true,
+  &quot;operations&quot;: 2
+}</pre></details></main></html>
